@@ -17,23 +17,31 @@ Office Diff 会把每个发生变化的页面或幻灯片生成为“修改前 /
 
 ![Office Diff 演示](assets/demo/page-001.png)
 
-## 一个命令试用预检
+## 60 秒试用预检
 
-在当前源码目录中，使用 **Python 3.9 或更新版本**运行：
+不必安装 LibreOffice、pip、API Key、服务器，也不必先跑 GitHub Actions，就能看到一份预检报告。
+
+### 先看仓库里已保存的示例（不用克隆）
+
+两份示例都已放在仓库中。它们使用合成文档和明确标注的合成环境，不是本机实测，也没有渲染 Office 页面。
+
+- [文本变化、环境不变](assets/preflight-demo/text-change/index.html)：提取文本从 `The release budget is 100. 发布预算为100。` 变为 `The release budget is 120. 发布预算为120。`，观测环境指纹相同。
+- [文档相同、环境变化](assets/preflight-demo/environment-drift/index.html)：提取文本没有变化，但当前字体清单里没有 `Example CJK Sans`，因此可能发生替换，但并未证实。
+
+GitHub 的文件页显示的是 HTML 源码，不是排版后的报告。要阅读报告，请下载该 `index.html`，用浏览器直接打开。页面是自包含的；同目录下的 `summary.json` 和 `environment.json` 是可选的机器可读附件。
+
+### 在本地复现（一条命令，不用 pip）
 
 ```bash
+git clone --depth 1 https://github.com/zhuyep/office-diff-action.git
+cd office-diff-action
 python examples/preflight_demo.py
 ```
 
-不需要 pip 安装、Pillow、LibreOffice、Poppler、API Key 或服务器。
-随后用浏览器打开任一报告：
+只需 **Python 3.9 或更新版本**。不需要 pip 安装、Pillow、LibreOffice、Poppler、API Key 或服务器。然后打开生成的报告：
 
-- `examples/generated/preflight/text-change/index.html`：观测环境相同，文本发生变化。
-- `examples/generated/preflight/environment-drift/index.html`：文档相同，目标字体清单发生变化。
-
-下载源码后，也可直接双击保存好的[文本变化示例](assets/preflight-demo/text-change/index.html)
-或[环境变化示例](assets/preflight-demo/environment-drift/index.html)。
-**两份示例都使用合成文档和明确标注的合成环境；它们不是本机环境实测，也没有渲染 Office 页面。**
+- `examples/generated/preflight/text-change/index.html`
+- `examples/generated/preflight/environment-drift/index.html`
 
 ## 预检自己的文档
 

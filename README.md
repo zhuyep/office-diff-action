@@ -19,27 +19,31 @@ and environment evidence before you install or run a renderer.
 
 ![Office Diff demo](assets/demo/page-001.png)
 
-## Try the preflight demo
+## Try the preflight demo in 60 seconds
 
-From this source checkout, with **Python 3.9 or newer**:
+You do not need LibreOffice, pip, an API key, a server, or a GitHub Actions run to see a preflight report.
+
+### Look at the saved sample reports (no clone)
+
+Two synthetic demos are already in the repository. They are not measurements of your machine and do not render Office pages.
+
+- [Text change, environment unchanged](assets/preflight-demo/text-change/index.html): extracted text goes from `The release budget is 100. 发布预算为100。` to `The release budget is 120. 发布预算为120。`, and the observed environment fingerprints match.
+- [Same document, environment drift](assets/preflight-demo/environment-drift/index.html): extracted text is unchanged, but `Example CJK Sans` is absent from the current font inventory, so substitution is possible, not confirmed.
+
+GitHub's file view shows the HTML source, not the formatted report. To read the report, download that `index.html` and open it in your browser. The page is self-contained; `summary.json` and `environment.json` in the same folder are optional sidecars.
+
+### Reproduce it locally (one command, no pip)
 
 ```bash
+git clone --depth 1 https://github.com/zhuyep/office-diff-action.git
+cd office-diff-action
 python examples/preflight_demo.py
 ```
 
-No pip installation, Pillow, LibreOffice, Poppler, API key or server is needed.
-Open either generated report in your browser:
+Python 3.9 or newer is enough. No pip installation, Pillow, LibreOffice, Poppler, API key or server is needed. Then open either generated report:
 
-- `examples/generated/preflight/text-change/index.html`: text changes while the
-  observed environment stays the same.
-- `examples/generated/preflight/environment-drift/index.html`: the same document
-  is checked against two different font inventories.
-
-You can also open the saved [text-change sample](assets/preflight-demo/text-change/index.html)
-or [environment-drift sample](assets/preflight-demo/environment-drift/index.html)
-after downloading this checkout. **Both demos use synthetic documents and
-clearly labeled synthetic environments. They are not measurements of your
-machine and do not render Office pages.**
+- `examples/generated/preflight/text-change/index.html`
+- `examples/generated/preflight/environment-drift/index.html`
 
 ## Preflight your own documents
 
