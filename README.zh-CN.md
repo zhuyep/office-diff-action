@@ -26,9 +26,14 @@ Office Diff 会把每个发生变化的页面或幻灯片生成为“修改前 /
 两份示例都已放在仓库中。它们使用合成文档和明确标注的合成环境，不是本机实测，也没有渲染 Office 页面。
 
 - [文本变化、环境不变](assets/preflight-demo/text-change/index.html)：提取文本从 `The release budget is 100. 发布预算为100。` 变为 `The release budget is 120. 发布预算为120。`，观测环境指纹相同。
+
+  ![预检报告：提取文本已变化，环境不变](assets/preflight-demo/text-change/preview.png)
+
 - [文档相同、环境变化](assets/preflight-demo/environment-drift/index.html)：提取文本没有变化，但当前字体清单里没有 `Example CJK Sans`，因此可能发生替换，但并未证实。
 
-GitHub 的文件页显示的是 HTML 源码，不是排版后的报告。要阅读报告，请下载该 `index.html`，用浏览器直接打开。页面是自包含的；同目录下的 `summary.json` 和 `environment.json` 是可选的机器可读附件。
+  ![预检报告：文档相同，环境变化](assets/preflight-demo/environment-drift/preview.png)
+
+GitHub 的文件页显示的是 HTML 源码，不是排版后的报告。上面的截图就是下载该 `index.html` 并用浏览器打开后看到的同一页。页面是自包含的；同目录下的 `summary.json` 和 `environment.json` 是可选的机器可读附件。
 
 ### 在本地复现（一条命令，不用 pip）
 

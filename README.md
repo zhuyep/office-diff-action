@@ -28,9 +28,14 @@ You do not need LibreOffice, pip, an API key, a server, or a GitHub Actions run 
 Two synthetic demos are already in the repository. They are not measurements of your machine and do not render Office pages.
 
 - [Text change, environment unchanged](assets/preflight-demo/text-change/index.html): extracted text goes from `The release budget is 100. 发布预算为100。` to `The release budget is 120. 发布预算为120。`, and the observed environment fingerprints match.
+
+  ![Preflight report: extracted text changed, environment unchanged](assets/preflight-demo/text-change/preview.png)
+
 - [Same document, environment drift](assets/preflight-demo/environment-drift/index.html): extracted text is unchanged, but `Example CJK Sans` is absent from the current font inventory, so substitution is possible, not confirmed.
 
-GitHub's file view shows the HTML source, not the formatted report. To read the report, download that `index.html` and open it in your browser. The page is self-contained; `summary.json` and `environment.json` in the same folder are optional sidecars.
+  ![Preflight report: same document, environment drift](assets/preflight-demo/environment-drift/preview.png)
+
+GitHub's file view shows the HTML source, not the formatted report. The screenshots above are the same pages you get after downloading that `index.html` and opening it in your browser. The page is self-contained; `summary.json` and `environment.json` in the same folder are optional sidecars.
 
 ### Reproduce it locally (one command, no pip)
 
