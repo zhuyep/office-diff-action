@@ -23,8 +23,7 @@ import urllib.request
 from pathlib import Path
 
 REMOTE_BASE = (
-    "https://raw.githubusercontent.com/zhuyep/office-diff-action/main/"
-    "assets/preflight-demo"
+    "https://raw.githubusercontent.com/zhuyep/office-diff-action/main/assets/preflight-demo"
 )
 EXPECT = {
     "text-change": ("changed", "same_observed", 0),
@@ -59,9 +58,7 @@ def load_report(name, remote):
         if path is not None:
             return json.loads(path.read_text(encoding="utf-8"))
         raise FileNotFoundError(
-            "Local summary.json not found for {0}; pass --remote to fetch it.".format(
-                name
-            )
+            "Local summary.json not found for {0}; pass --remote to fetch it.".format(name)
         )
     url = "{0}/{1}/summary.json".format(REMOTE_BASE, name)
     with urllib.request.urlopen(url, timeout=30) as resp:
@@ -107,4 +104,3 @@ def main(argv=None):
 
 if __name__ == "__main__":
     sys.exit(main())
-
