@@ -15,6 +15,8 @@ All notable changes to this project are documented here.
   environment comparison, offline HTML/JSON reports and `--fail-on-warning`.
 - A one-command synthetic demo and saved offline examples for text changes and
   environment drift, explicitly marked as synthetic environment evidence.
+- A no-clone check of the saved preflight demo verdicts, documented in the
+  60-second path and as `examples/verify_preflight_reports.py`.
 - Environment snapshots in existing `compare`/`action` reports, including
   `environment.json`, a summary field, and HTML/Markdown fingerprint limitations.
 
