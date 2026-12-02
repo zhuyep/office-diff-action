@@ -35,6 +35,46 @@ Office Diff 会把每个发生变化的页面或幻灯片生成为“修改前 /
 
 GitHub 的文件页显示的是 HTML 源码，不是排版后的报告。上面的截图就是下载该 `index.html` 并用浏览器打开后看到的同一页。页面是自包含的；同目录下的 `summary.json` 和 `environment.json` 是可选的机器可读附件。
 
+### 核对这些已保存的结论（不用克隆）
+
+只需 Python 3.9+ 和网络。不安装任何包，不克隆仓库，也不检查你的本机，只核对仓库里已经保存的两份 `summary.json`。
+
+```bash
+python3 <<'PY'
+import json, sys, urllib.request
+BASE = "https://raw.githubusercontent.com/zhuyep/office-diff-action/main/assets/preflight-demo"
+EXPECT = {
+    "text-change": ("changed", "same_observed", 0),
+    "environment-drift": ("no_extracted_text_change", "changed", 2),
+}
+ok = True
+for name, expected in EXPECT.items():
+    data = json.load(urllib.request.urlopen(BASE + "/" + name + "/summary.json"))
+    got = (
+        data["text"]["status"],
+        data["environment_comparison"]["status"],
+        len(data["warnings"]),
+    )
+    print("{0}: Text: {1}; environment: {2}; warnings: {3}".format(name, *got))
+    if got != expected:
+        print(
+            "  expected Text: {0}; environment: {1}; warnings: {2}".format(*expected),
+            file=sys.stderr,
+        )
+        ok = False
+sys.exit(0 if ok else 1)
+PY
+```
+
+期望输出：
+
+```
+text-change: Text: changed; environment: same_observed; warnings: 0
+environment-drift: Text: no_extracted_text_change; environment: changed; warnings: 2
+```
+
+两项都匹配时退出码为 0；已保存的报告不再符合这条钩子时退出码为 1。如果已经检出仓库，可运行 `python examples/verify_preflight_reports.py`，它读取本地文件，不需要网络。
+
 ### 在本地复现（一条命令，不用 pip）
 
 ```bash

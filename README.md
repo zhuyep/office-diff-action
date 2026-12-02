@@ -37,6 +37,46 @@ Two synthetic demos are already in the repository. They are not measurements of 
 
 GitHub's file view shows the HTML source, not the formatted report. The screenshots above are the same pages you get after downloading that `index.html` and opening it in your browser. The page is self-contained; `summary.json` and `environment.json` in the same folder are optional sidecars.
 
+### Check the saved verdicts (no clone)
+
+Python 3.9+ and a network connection are enough. This does not install packages, clone the repository, or inspect your machine. It only checks the two committed `summary.json` files.
+
+```bash
+python3 <<'PY'
+import json, sys, urllib.request
+BASE = "https://raw.githubusercontent.com/zhuyep/office-diff-action/main/assets/preflight-demo"
+EXPECT = {
+    "text-change": ("changed", "same_observed", 0),
+    "environment-drift": ("no_extracted_text_change", "changed", 2),
+}
+ok = True
+for name, expected in EXPECT.items():
+    data = json.load(urllib.request.urlopen(BASE + "/" + name + "/summary.json"))
+    got = (
+        data["text"]["status"],
+        data["environment_comparison"]["status"],
+        len(data["warnings"]),
+    )
+    print("{0}: Text: {1}; environment: {2}; warnings: {3}".format(name, *got))
+    if got != expected:
+        print(
+            "  expected Text: {0}; environment: {1}; warnings: {2}".format(*expected),
+            file=sys.stderr,
+        )
+        ok = False
+sys.exit(0 if ok else 1)
+PY
+```
+
+Expected output:
+
+```
+text-change: Text: changed; environment: same_observed; warnings: 0
+environment-drift: Text: no_extracted_text_change; environment: changed; warnings: 2
+```
+
+The command exits 0 when both match, and 1 if a committed report no longer matches this hook. From a checkout, `python examples/verify_preflight_reports.py` reads the local files and does not need the network.
+
 ### Reproduce it locally (one command, no pip)
 
 ```bash
