@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- Pinned the Python 3.9 unit-test job to `ubuntu-24.04` and set unit-job `fail-fast: false`, so the suite is not failed when `ubuntu-latest` moves to an image without CPython 3.9.
+
 ### Added
 
 - Standard-library-only `doctor` and `preflight` commands for Python 3.9+;
